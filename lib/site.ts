@@ -5,9 +5,9 @@ export const site = {
   tagline: "Discover the Wild. Experience the Giants.",
   country: "Sri Lanka",
   // TODO: replace with your real details
-  phoneDisplay: "+94 77 123 4567",
-  phoneHref: "tel:+94771234567",
-  whatsappNumber: "94771234567", // international format, digits only — used for booking
+  phoneDisplay: "+94 71 145 0094",
+  phoneHref: "tel:+94711450094",
+  whatsappNumber: "94711450094", // international format, digits only — used for WhatsApp links
   email: "hello@roaminggiantssafari.lk",
   address: "Habarana Junction, North Central Province, Sri Lanka",
   hours: "Daily · 5:00 AM – 7:00 PM",
