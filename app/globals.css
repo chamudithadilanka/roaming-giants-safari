@@ -1,26 +1,133 @@
 @import "tailwindcss";
 
+@theme {
+  --color-jungle-950: #050d06;
+  --color-jungle-900: #0b1a0d;
+  --color-jungle-800: #122a15;
+  --color-jungle-700: #1b3d1f;
+  --color-gold: #ffc233;
+  --color-gold-soft: #ffd978;
+  --color-sunset: #ff7a1a;
+  --color-ember: #e8541c;
+  --color-leaf: #7ed957;
+  --color-ivory: #fff6e5;
+  --color-sand: #e9d8b4;
+
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-kaushan), cursive;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-jungle-950);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-jungle-950);
+}
+
+/* Sunset gradient shown before / without WebGL */
+.scene-bg {
+  background:
+    radial-gradient(circle at 60% 58%, #fff1b8 0, #ffcf7d 6%, transparent 22%),
+    linear-gradient(to bottom, #1c2556 0%, #6b3a5a 28%, #e3683f 48%, #ffcf7d 58%, #5f8f2a 60%, #1b3d1f 100%);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(180deg, #fff1a8 0%, #ffc233 45%, #ff8a1a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brush-underline {
+  position: relative;
+}
+.brush-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.35em;
+  height: 0.28em;
+  background: linear-gradient(90deg, transparent, var(--color-gold) 15%, var(--color-sunset) 70%, transparent);
+  clip-path: polygon(0 60%, 8% 20%, 50% 0, 92% 25%, 100% 55%, 90% 90%, 50% 100%, 6% 85%);
+  transform-origin: left center;
+  transform: scaleX(var(--line, 1));
+}
+
+.glass {
+  background: linear-gradient(140deg, rgba(18, 42, 21, 0.72), rgba(5, 13, 6, 0.78));
+  border: 1px solid rgba(255, 214, 120, 0.14);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #ffd978 0%, #ffc233 40%, #ff8a1a 100%);
+  color: #1a1004;
+  box-shadow: 0 10px 30px -10px rgba(255, 140, 30, 0.7);
+}
+
+.section-eyebrow {
+  letter-spacing: 0.35em;
+}
+
+/* Form controls */
+.field {
+  width: 100%;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(255, 214, 120, 0.18);
+  background: rgba(5, 13, 6, 0.6);
+  padding: 0.85rem 1rem;
+  color: var(--color-ivory);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field:focus {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px rgba(255, 194, 51, 0.2);
+}
+.field::placeholder {
+  color: rgba(255, 246, 229, 0.35);
+}
+.field option {
+  background: var(--color-jungle-900);
+}
+input[type="date"].field::-webkit-calendar-picker-indicator {
+  filter: invert(0.8) sepia(1) saturate(4) hue-rotate(5deg);
+}
+
+/* Hide gallery scrollbar on touch layouts */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* SplitText line masks would clip the overhang of script glyphs */
+[data-split] .font-script {
+  display: inline-block;
+  padding: 0.12em 0.2em 0.08em 0.02em;
+  margin: -0.12em -0.2em -0.08em -0.02em;
 }
